@@ -47,14 +47,92 @@ SS-селекторы позволяют обращаться к различн�
 
 ## XPath-селекторы
 
-<html>
-<body>
-<!--StartFragment--><p style="box-sizing: border-box; margin-top: 0px; margin-bottom: 16px; color: rgb(230, 237, 243); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="box-sizing: border-box; font-weight: var(--base-text-weight-semibold, 600);">Примеры отличия XPath-селекторов от CSS-селекторов:</strong></p>
-CSS | XPath
--- | --
-browser.element('#userName') | browser.element('//*[@id="userName"]')
-browse.all('#output p') | browser.all('//*[@id="output"]//p')
+Если необходимо обратиться к элементу по атрибуту `for="gender-radio-1"`, то запись будет выглядеть так:
 
-<!--EndFragment-->
-</body>
-</html>
+```
+browser.element('[for="gender-radio-1"]')
+```
+Все атрибуты записываются в квадратных скобках.
+
+## Base URL
+
+Чтобы не писать полностью путь к странице можно ее основную часть вынести в base_url:
+
+```
+from selene import browser
+
+browser.config.base_url = 'https://demoqa.com' # базовый URL. Данные конфигурации нужно выносить в отдельный файл conftest.py в виде фикстуры
+
+browser.open('/automation-practice-form') # откроется https://demoqa.com/automation-practice-form
+```
+
+Выносить в base_url нужно только те части, которые не будут меняться. Выносить урл в base_url нужно когда у вас много тестов на один и тот же сайт, и чтобы не дублировать код.
+
+## Работа с разными браузерами
+
+По умолчанию Selene использует браузер Chrome. Если нужно использовать другой браузер, то нужно указать его в конфигурации:
+
+Пример для Firefox:
+
+```
+from selene import browser
+
+browser.config.driver_name = 'firefox' 
+
+или 
+
+from selene import browser
+from selenium import webdriver
+
+browser.config.driver = webdriver.Firefox()  # или если нужно добавлять специальныи опции то используют `FirefoxOptions()`
+```
+
+Пример для Edge:
+
+```
+from selene import browser
+
+`browser.config.driver_name = 'edge'`
+
+или
+
+browser.config.driver = webdriver.Edge() # или если нужно добавлять специальныи опции то используют `EdgeOptions()`
+```
+
+## Поиск одного элемента
+
+```
+from selene import browser
+
+browser.element('.main-header')
+```
+
+Команда browser.element('селектор') находит только один элемент. Если элементов несколько, то будет найден только первый.
+
+Если нужно обратиться к определенному элементу, что находится внутри другого, то нужно использовать следующую запись:
+
+```
+browser.element('.main-header').element('.sub-header')
+```
+
+Таким образом мы ищем элемент с классом `main-header` и внутри него ищем элемент с классом `sub-header`.
+
+## Поиск несколько элементов
+
+```
+from selene import browser
+
+browser.all('.main-header')
+```
+
+Команда `browser.all('селектор')` находит все элементы, которые соответствуют селектору. Возвращает список элементов. Чтобы обратиться к определенному элементу, нужно добавлять уточнение.
+
+Пример:
+
+```
+from selene import browser
+
+browser.all('.main-header').first.should(have.text('Box')) # обращение к первому элементу и проверяется, что он содержит текст «Box»
+```
+
+
