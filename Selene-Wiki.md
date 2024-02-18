@@ -36,3 +36,11 @@ SS-селекторы позволяют обращаться к различн�
 
 Ещё можно обращаться следующим образом: `browser.element('[id=userName]')`. Если сократить, то выйдет вот так: `browser.element('#userName')`.
 
+## Что делать с дублирующими ID
+
+Бывает такое, что разные элементы имеют в коде одинаковые ID. Поэтому если обращаться к этому элементу, то система всегда будет брать самый первый, который найдёт. Для решения этой проблемы есть несколько способов:
+
+- Указать номер элемента
+`browser.all('#currentAddress')[1]` или `browser.all("#currentAddress").first` . Если нужен второй элемент `browser.all("#currentAddress").second`
+Найти элемент в два подхода
+`browser.element('#output #currentAddress')` или `browser.element('#output').element('#currentAddress')`
