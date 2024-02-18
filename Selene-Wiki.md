@@ -42,5 +42,19 @@ SS-селекторы позволяют обращаться к различн�
 
 - Указать номер элемента
 `browser.all('#currentAddress')[1]` или `browser.all("#currentAddress").first` . Если нужен второй элемент `browser.all("#currentAddress").second`
-Найти элемент в два подхода
+- Найти элемент в два подхода
 `browser.element('#output #currentAddress')` или `browser.element('#output').element('#currentAddress')`
+
+## XPath-селекторы
+
+<html>
+<body>
+<!--StartFragment--><p style="box-sizing: border-box; margin-top: 0px; margin-bottom: 16px; color: rgb(230, 237, 243); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="box-sizing: border-box; font-weight: var(--base-text-weight-semibold, 600);">Примеры отличия XPath-селекторов от CSS-селекторов:</strong></p>
+CSS | XPath
+-- | --
+browser.element('#userName') | browser.element('//*[@id="userName"]')
+browse.all('#output p') | browser.all('//*[@id="output"]//p')
+
+<!--EndFragment-->
+</body>
+</html>
