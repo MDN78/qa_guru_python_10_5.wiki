@@ -135,4 +135,101 @@ from selene import browser
 browser.all('.main-header').first.should(have.text('Box')) # обращение к первому элементу и проверяется, что он содержит текст «Box»
 ```
 
+## Ввод текста в поле
+В Selene ввод текста в поле осуществляется методом `type`. В этом методе вводится текст, по одной букве(симуляция нажатия клавиш пользователем).
 
+```
+from selene import browser
+
+browser.element('#firstName').type('Иванов Иван')
+```
+
+Если нужно ввести текст сразу, то нужно использовать ввод через js, а именно использовать метод `set_value` :
+
+```
+from selene import browser
+
+browser.element('#firstName').set_value('Иванов Иван')
+```
+
+Проверки элементов
+Все проверки в Selene начинаются с `should`. Например, проверка на наличие текста:
+
+```
+from selene import browser, have
+
+browser.element('#firstName').should(have.value('Иванов Иван'))
+```
+
+## Опции для браузера
+Пример headless-режима(без отображения окна браузера):
+
+```
+from selene import browser
+from selenium import webdriver
+
+driver_options = webdriver.ChromeOptions()
+driver_options.add_argument('--headless')  # вместо этой строки можно добавить другие опции
+browser.config.driver_options = driver_options
+```
+
+## Время ожидания
+По умолчанию глобальное время ожидания элементов 4 секунды. Если нужно увеличить время ожидания, то нужно указать его в конфигурации:
+
+```
+from selene import browser
+
+browser.config.timeout = 20.0
+```
+
+Если необходимо увеличить время ожидания только для конкретного элемента, то нужно указать его перед командой проверки `should`:
+
+```
+from selene import browser, have
+
+browser.element('#firstName').with_(timeout=15).should(have.value('Иванов Ива'))
+```
+
+Данное время ожидания будет действовать только для этого элемента и оно главнее глобального.
+
+## Команды для работы с элементами
+
+```
+from selene import browser, command
+
+browser.element('element').perform(command.js.click) # клик по элементу
+browser.element('element').perform(command.js.scroll_into_view) # прокрутка до элемента
+Изменение масштаба страницы
+from selene import browser
+
+browser.driver.execute_script("document.querySelector('.body-height').style.transform='scale(.65)'") # уменьшение масштаба страницы до 65%
+```
+
+## Загрузка файла
+
+```
+from selene import browser
+import os
+
+browser.element('element').send_keys(os.path.abspath('picture.png')) # загрузка файла. Вместо 'picture.png' указать путь к файлу и наименование файла.
+```
+
+Путь `os.path.abspath('picture.png')` указывает на файл, который находится в той же директории, что и тест. Если нужно более универсальное решение, которое будет находить файл в любой директории запуска теста, то можно использовать следующую запись:
+
+```
+from pathlib import Path
+
+
+def path(file_name):
+    return str(Path(__file__).parent.parent.joinpath(f'resources/{file_name}'))
+```
+
+В данном случае файл picture.png находится в директории resources.
+
+```
+Path(file) - это путь к файлу в котором лежит код.
+parent.parent - это путь который мы получаем, чтобы добраться от этого файла до корня(до папки, где лежит проект). Количество parent зависит от того, насколько глубоко лежит файл с кодом.
+joinpath- это как '+' -добавляем к тому что есть уже путь.
+(f'resources/{file_name}') -указываем папку, где лежит файл и переменную для подстановки названия файла. Если файл лежит в корне проекта, то можно убрать 'resources/'.
+```
+)
