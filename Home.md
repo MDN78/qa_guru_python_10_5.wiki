@@ -2,13 +2,13 @@
 
 ## Установка Selene
 
-```
+```commandline
 pip install selene --pre
 ```
 
 ## Пример использования
 
-```
+```python
 from selene import browser, have
 
 browser.open('https://demoqa.com/automation-practice-form')
@@ -49,7 +49,7 @@ SS-селекторы позволяют обращаться к различн�
 
 Если необходимо обратиться к элементу по атрибуту `for="gender-radio-1"`, то запись будет выглядеть так:
 
-```
+```python
 browser.element('[for="gender-radio-1"]')
 ```
 Все атрибуты записываются в квадратных скобках.
@@ -58,7 +58,7 @@ browser.element('[for="gender-radio-1"]')
 
 Чтобы не писать полностью путь к странице можно ее основную часть вынести в base_url:
 
-```
+```python
 from selene import browser
 
 browser.config.base_url = 'https://demoqa.com' # базовый URL. Данные конфигурации нужно выносить в отдельный файл conftest.py в виде фикстуры
@@ -74,7 +74,7 @@ browser.open('/automation-practice-form') # откроется https://demoqa.co
 
 Пример для Firefox:
 
-```
+```python
 from selene import browser
 
 browser.config.driver_name = 'firefox' 
@@ -89,7 +89,7 @@ browser.config.driver = webdriver.Firefox()  # или если нужно доб
 
 Пример для Edge:
 
-```
+```python
 from selene import browser
 
 `browser.config.driver_name = 'edge'`
@@ -101,7 +101,7 @@ browser.config.driver = webdriver.Edge() # или если нужно добав
 
 ## Поиск одного элемента
 
-```
+```python
 from selene import browser
 
 browser.element('.main-header')
@@ -111,7 +111,7 @@ browser.element('.main-header')
 
 Если нужно обратиться к определенному элементу, что находится внутри другого, то нужно использовать следующую запись:
 
-```
+```python
 browser.element('.main-header').element('.sub-header')
 ```
 
@@ -119,7 +119,7 @@ browser.element('.main-header').element('.sub-header')
 
 ## Поиск несколько элементов
 
-```
+```python
 from selene import browser
 
 browser.all('.main-header')
@@ -129,7 +129,7 @@ browser.all('.main-header')
 
 Пример:
 
-```
+```python
 from selene import browser
 
 browser.all('.main-header').first.should(have.text('Box')) # обращение к первому элементу и проверяется, что он содержит текст «Box»
@@ -138,7 +138,7 @@ browser.all('.main-header').first.should(have.text('Box')) # обращение 
 ## Ввод текста в поле
 В Selene ввод текста в поле осуществляется методом `type`. В этом методе вводится текст, по одной букве(симуляция нажатия клавиш пользователем).
 
-```
+```python
 from selene import browser
 
 browser.element('#firstName').type('Иванов Иван')
@@ -146,7 +146,7 @@ browser.element('#firstName').type('Иванов Иван')
 
 Если нужно ввести текст сразу, то нужно использовать ввод через js, а именно использовать метод `set_value` :
 
-```
+```python
 from selene import browser
 
 browser.element('#firstName').set_value('Иванов Иван')
@@ -155,7 +155,7 @@ browser.element('#firstName').set_value('Иванов Иван')
 Проверки элементов
 Все проверки в Selene начинаются с `should`. Например, проверка на наличие текста:
 
-```
+```python
 from selene import browser, have
 
 browser.element('#firstName').should(have.value('Иванов Иван'))
@@ -164,7 +164,7 @@ browser.element('#firstName').should(have.value('Иванов Иван'))
 ## Опции для браузера
 Пример headless-режима(без отображения окна браузера):
 
-```
+```python
 from selene import browser
 from selenium import webdriver
 
@@ -176,7 +176,7 @@ browser.config.driver_options = driver_options
 ## Время ожидания
 По умолчанию глобальное время ожидания элементов 4 секунды. Если нужно увеличить время ожидания, то нужно указать его в конфигурации:
 
-```
+```python
 from selene import browser
 
 browser.config.timeout = 20.0
@@ -184,7 +184,7 @@ browser.config.timeout = 20.0
 
 Если необходимо увеличить время ожидания только для конкретного элемента, то нужно указать его перед командой проверки `should`:
 
-```
+```python
 from selene import browser, have
 
 browser.element('#firstName').with_(timeout=15).should(have.value('Иванов Ива'))
@@ -194,7 +194,7 @@ browser.element('#firstName').with_(timeout=15).should(have.value('Иванов 
 
 ## Команды для работы с элементами
 
-```
+```python
 from selene import browser, command
 
 browser.element('element').perform(command.js.click) # клик по элементу
@@ -207,7 +207,7 @@ browser.driver.execute_script("document.querySelector('.body-height').style.tran
 
 ## Загрузка файла
 
-```
+```python
 from selene import browser
 import os
 
@@ -216,7 +216,7 @@ browser.element('element').send_keys(os.path.abspath('picture.png')) # загр�
 
 Путь `os.path.abspath('picture.png')` указывает на файл, который находится в той же директории, что и тест. Если нужно более универсальное решение, которое будет находить файл в любой директории запуска теста, то можно использовать следующую запись:
 
-```
+```python
 from pathlib import Path
 
 
@@ -226,7 +226,7 @@ def path(file_name):
 
 В данном случае файл picture.png находится в директории resources.
 
-```
+```python
 Path(file) - это путь к файлу в котором лежит код.
 parent.parent - это путь который мы получаем, чтобы добраться от этого файла до корня(до папки, где лежит проект). Количество parent зависит от того, насколько глубоко лежит файл с кодом.
 joinpath- это как '+' -добавляем к тому что есть уже путь.
